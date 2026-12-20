@@ -6,6 +6,12 @@ const STANDARD_PRODUCT_CODES = ["SCHOOL_CARD", "TEACHER_CARD", "STUDENTS", "PLUS
 const OTHER_PRODUCT_CODE = "ყველასთვის";
 const HIDDEN_TBC_PRODUCT_CODES = new Set(["wm", "ემიგრანტებისთვის", "კონცეპტის პარტნიორები"]);
 const INITIAL_CARD_LIMIT = 10;
+const GEORGIAN_TO_LATIN = {
+  ა: "a", ბ: "b", გ: "g", დ: "d", ე: "e", ვ: "v", ზ: "z", თ: "t", ი: "i",
+  კ: "k", ლ: "l", მ: "m", ნ: "n", ო: "o", პ: "p", ჟ: "zh", რ: "r", ს: "s",
+  ტ: "t", უ: "u", ფ: "p", ქ: "k", ღ: "gh", ყ: "q", შ: "sh", ჩ: "ch",
+  ც: "ts", ძ: "dz", წ: "ts", ჭ: "ch", ხ: "kh", ჯ: "j", ჰ: "h",
+};
 
 function createOfferCard(offer, showBadges = true) {
   const item = document.createElement("li");
@@ -130,12 +136,18 @@ function isBogOtherProductCode(offer) {
     normalizedProductCode.includes("MASTERCARD");
 }
 
+function normalizeSearchText(value) {
+  return String(value || "")
+    .trim()
+    .toLocaleLowerCase()
+    .replace(/[\u10D0-\u10F0]/g, (letter) => GEORGIAN_TO_LATIN[letter]);
+}
+
 function filterOffersBySearch(offers, searchText) {
-  const normalizedSearchText = searchText.trim().toLocaleLowerCase();
+  const normalizedSearchText = normalizeSearchText(searchText);
   return normalizedSearchText
     ? offers.filter((offer) =>
-        `${offer.title || ""} ${offer.shortDesc || ""}`
-          .toLocaleLowerCase()
+        normalizeSearchText(`${offer.title || ""} ${offer.shortDesc || ""}`)
           .includes(normalizedSearchText),
       )
     : offers;
@@ -148,11 +160,17 @@ function renderOfferCards(container, offers, showBadges = true) {
   }
 }
 
+function releaseInitialLayoutReserve() {
+  for (const container of document.querySelectorAll(".initial-layout-reserve")) {
+    container.classList.remove("initial-layout-reserve");
+  }
+}
+
 function createSectionRenderer(container, title, dialog, dialogTitle, dialogCards, showBadges = true) {
   const showMoreButton = document.createElement("button");
   showMoreButton.type = "button";
   showMoreButton.className = "show-more-button";
-  showMoreButton.textContent = "Show more";
+  showMoreButton.textContent = "მეტი";
   showMoreButton.hidden = true;
   container.insertAdjacentElement("afterend", showMoreButton);
 
@@ -197,6 +215,7 @@ async function loadOffers() {
       }
     });
     searchInput.addEventListener("input", () => {
+      releaseInitialLayoutReserve();
       searchText = searchInput.value;
       for (const renderOffers of renderBankOffers) {
         renderOffers();
@@ -301,6 +320,7 @@ async function loadOffers() {
         button.textContent = productCode;
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
+          releaseInitialLayoutReserve();
           if (selectedProductCodes.has(productCode)) {
             selectedProductCodes.delete(productCode);
           } else {
