@@ -634,7 +634,7 @@ body {
     .bog-title { font-size: 26px; }
     .bank-eyebrow { font-size: 10px; }
     .product-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .offers-dialog { width: calc(100% - 20px); max-height: calc(100vh - 20px); padding: 16px; }
 }
