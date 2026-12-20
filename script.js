@@ -30,6 +30,7 @@ function createOfferCard(offer, showBadges = true) {
   image.src = imageUrl || PRODUCT_IMAGE_URL;
   image.alt = "";
   image.loading = "lazy";
+  image.decoding = "async";
   imageContainer.appendChild(image);
 
   const badges = document.createElement("div");

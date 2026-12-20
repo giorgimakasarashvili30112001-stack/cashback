@@ -88,6 +88,30 @@ body {
 
 .bank-nav a:hover { background: #fff; color: var(--ink); box-shadow: 0 2px 10px rgb(0 0 0 / 6%); }
 
+.bank-nav a[aria-current="page"] {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+}
+
+.about-search-link {
+    justify-self: end;
+    min-width: 140px;
+    padding: 13px 18px;
+    border: 1px solid #ffb47d;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+}
+
+.about-search-link:hover {
+    background: var(--bog-soft);
+}
+
 .offer-title-search {
     position: relative;
 }
@@ -130,6 +154,119 @@ body {
     max-width: 1280px;
     margin: 32px auto 72px;
     padding: 0 24px;
+}
+
+.about-shell {
+    max-width: 1280px;
+    margin: 32px auto 72px;
+    padding: 0 24px;
+}
+
+.about-hero {
+    position: relative;
+    min-height: 420px;
+    padding: clamp(48px, 8vw, 88px);
+    overflow: hidden;
+    border: 1px solid rgb(231 232 235 / 80%);
+    border-radius: 24px;
+    background:
+        linear-gradient(135deg, rgb(255 242 231 / 94%), rgb(234 248 252 / 92%)),
+        #fff;
+    box-shadow: 0 12px 40px rgb(31 35 43 / 7%);
+}
+
+.about-hero::after {
+    position: absolute;
+    right: -70px;
+    bottom: -110px;
+    width: 320px;
+    height: 320px;
+    border: 40px solid rgb(245 130 32 / 10%);
+    border-radius: 50%;
+    content: "";
+}
+
+.about-eyebrow {
+    display: block;
+    margin-bottom: 16px;
+    color: #d85b00;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.about-hero h1 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: .98;
+    letter-spacing: -4px;
+}
+
+.about-introduction {
+    max-width: 680px;
+    margin: 24px 0 30px;
+    color: #5d626b;
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.7;
+}
+
+.about-primary-action {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.about-primary-action:hover {
+    background: #34373d;
+    transform: translateY(-1px);
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.about-feature {
+    min-height: 220px;
+    padding: 28px;
+    border: 1px solid rgb(231 232 235 / 80%);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 96%);
+}
+
+.about-feature-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bog-soft);
+    color: #d85b00;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.about-feature h2 {
+    margin: 28px 0 8px;
+    font-size: 22px;
+    letter-spacing: -.5px;
+}
+
+.about-feature p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
 }
 
 .bog-container {
@@ -460,6 +597,11 @@ body {
 
     .bog-container { padding: 18px 14px; border-radius: 18px; }
     .app-shell { margin-top: 18px; padding: 0 10px; }
+    .about-shell { margin-top: 18px; padding: 0 10px; }
+    .about-hero { min-height: 0; padding: 38px 24px; border-radius: 18px; }
+    .about-hero h1 { letter-spacing: -2px; }
+    .about-features { grid-template-columns: 1fr; }
+    .about-feature { min-height: 0; }
     .bank-heading { margin-bottom: 22px; }
     .bank-logo { width: 54px; height: 54px; }
 }
