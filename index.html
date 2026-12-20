@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cashbacks</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/7412/7412808.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <a class="brand" href="#" aria-label="Cashbacks home">
+            <span class="brand-mark" aria-hidden="true">
+                <img src="https://cdn-icons-png.flaticon.com/512/7412/7412808.png" alt="">
+            </span>
+            <span>
+                <strong>Cashbacks</strong>
+                <small>Best offers for every day</small>
+            </span>
+        </a>
+        <nav class="bank-nav" aria-label="Banks">
+            <a href="#TBC">TBC</a>
+            <a href="#BOG">BOG</a>
+        </nav>
+        <div class="offer-title-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Zm5.1-2.4L21 21" /></svg>
+            <input id="offer-title-search-input" type="search" autocomplete="off" placeholder="Search offers" aria-label="Search offers by title">
+        </div>
+    </header>
+
+    <main class="app-shell">
+    <section id="TBC" class="bog-container" data-bank="tbc" aria-label="TBC Bank offers">
+        <div class="bank-heading">
+            <div>
+                <span class="bank-eyebrow">TBC Bank</span>
+            </div>
+            <span class="bank-logo bank-logo--tbc">TBC</span>
+        </div>
+        <main>
+            <section class="product-section" aria-labelledby="tbc-offers-title">
+                <div class="section-heading">
+                    <h2 id="tbc-offers-title" class="product-section-title">Popular offers</h2>
+                    <span class="section-line"></span>
+                </div>
+                <div
+                    id="tbc-product-code-filters"
+                    class="product-code-filters"
+                    role="group"
+                    aria-label="Filter offers by product code"
+                ></div>
+                <ul id="tbc-product-sections" class="product-grid regular-offers"></ul>
+            </section>
+            <section class="product-section" aria-labelledby="tbc-solo-title">
+                <h2 id="tbc-solo-title" class="product-section-title">CONCEPT</h2>
+                <ul id="tbc-solo-offers" class="product-grid solo-offers"></ul>
+            </section>
+            <section class="product-section" aria-labelledby="tbc-amex-title">
+                <h2 id="tbc-amex-title" class="product-section-title">ერთგული</h2>
+                <ul id="tbc-amex-offers" class="product-grid amex-offers"></ul>
+            </section>
+            <section class="product-section" aria-labelledby="tbc-partner-title">
+                <h2 id="tbc-partner-title" class="product-section-title">ერთგული პარტნიორი</h2>
+                <ul id="tbc-partner-offers" class="product-grid partner-offers"></ul>
+            </section>
+        </main>
+    </section>
+    <section id="BOG" class="bog-container" data-bank="bog" aria-label="Bank of Georgia offers">
+        <div class="bank-heading">
+            <div>
+                <span class="bank-eyebrow">Bank of Georgia</span>
+            </div>
+            <span class="bank-logo bank-logo--bog">BOG</span>
+        </div>
+        <main>
+            <section class="product-section" aria-labelledby="bog-offers-title">
+                <div class="section-heading">
+                    <h2 id="bog-offers-title" class="product-section-title">Popular offers</h2>
+                    <span class="section-line"></span>
+                </div>
+                <div
+                    id="bog-product-code-filters"
+                    class="product-code-filters"
+                    role="group"
+                    aria-label="Filter offers by product code"
+                ></div>
+                <ul id="bog-product-sections" class="product-grid regular-offers"></ul>
+            </section>
+            <section class="product-section" aria-labelledby="bog-solo-title">
+                <h2 id="bog-solo-title" class="product-section-title">SOLO</h2>
+                <ul id="bog-solo-offers" class="product-grid solo-offers"></ul>
+            </section>
+            <section class="product-section" aria-labelledby="bog-amex-title">
+                <h2 id="bog-amex-title" class="product-section-title">AMEX</h2>
+                <ul id="bog-amex-offers" class="product-grid amex-offers"></ul>
+            </section>
+        </main>
+    </section>
+    </main>
+    <dialog id="offers-dialog" class="offers-dialog" aria-labelledby="offers-dialog-title">
+        <div class="offers-dialog-header">
+            <h2 id="offers-dialog-title" class="product-section-title"></h2>
+            <button id="offers-dialog-close" class="offers-dialog-close" type="button" aria-label="Close offers">Close</button>
+        </div>
+        <ul id="offers-dialog-cards" class="product-grid"></ul>
+    </dialog>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>
