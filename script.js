@@ -1,11 +1,9 @@
 import { fetchOffers } from "./fetch-offers.js";
 
-// const PRODUCT_IMAGE_URL = "https://modernsolution.s3.eu-central-1.amazonaws.com/articles/1772046926612-cashback.jpg";
-const PRODUCT_IMAGE_URL = "https://placehold.co/600x400?text=No Image";
 const STANDARD_PRODUCT_CODES = ["SCHOOL_CARD", "TEACHER_CARD", "STUDENTS", "PLUS", "SUPER_PLUS"];
 const OTHER_PRODUCT_CODE = "ყველასთვის";
 const HIDDEN_TBC_PRODUCT_CODES = new Set(["wm", "ემიგრანტებისთვის", "კონცეპტის პარტნიორები"]);
-const INITIAL_CARD_LIMIT = 10;
+const INITIAL_CARD_LIMIT = 8;
 const GEORGIAN_TO_LATIN = {
   ა: "a", ბ: "b", გ: "g", დ: "d", ე: "e", ვ: "v", ზ: "z", თ: "t", ი: "i",
   კ: "k", ლ: "l", მ: "m", ნ: "n", ო: "o", პ: "p", ჟ: "zh", რ: "r", ს: "s",
@@ -28,26 +26,15 @@ function createOfferCard(offer, showBadges = true) {
   link.href = `${linkBase}/${encodeURIComponent(offer.campaignId)}`;
   link.target = "_blank";
 
-  const imageContainer = document.createElement("div");
-  imageContainer.className = "product-image";
-
-  const image = document.createElement("img");
-  const imageUrl = String(offer.imgUrl || "").trim();
-  image.src = imageUrl || PRODUCT_IMAGE_URL;
-  image.alt = "";
-  image.loading = "lazy";
-  image.decoding = "async";
-  imageContainer.appendChild(image);
+  let offerPeriodBadge;
+  if (offer.startDate && offer.endDate) {
+    offerPeriodBadge = document.createElement("span");
+    offerPeriodBadge.className = "product-badge product-badge--offer-period";
+    offerPeriodBadge.textContent = `${offer.startDate.replace(/-/g, ".")} - ${offer.endDate.replace(/-/g, ".")}`;
+  }
 
   const badges = document.createElement("div");
   badges.className = "product-badges";
-
-  if (offer.startDate && offer.endDate) {
-    const period = document.createElement("span");
-    period.className = "product-badge product-badge--offer-period";
-    period.textContent = `${offer.startDate.replace(/-/g, ".")} - ${offer.endDate.replace(/-/g, ".")}`;
-    badges.appendChild(period);
-  }
 
   const productCodesValue = offer.productCodes ? String(offer.productCodes) : "";
   const normalizedProductCodes = productCodesValue.toLowerCase();
@@ -78,26 +65,35 @@ function createOfferCard(offer, showBadges = true) {
     }
   }
 
-  if (showBadges && badges.childElementCount > 0) {
-    imageContainer.appendChild(badges);
-  }
-
   const details = document.createElement("div");
   details.className = "product-details";
+
+  if (showBadges && offerPeriodBadge) {
+    details.appendChild(offerPeriodBadge);
+  }
+
+  const copy = document.createElement("div");
+  copy.className = "product-copy";
 
   const title = document.createElement("h3");
   title.className = "product-title";
   title.textContent = offer.title ? String(offer.title) : "Untitled offer";
-  details.appendChild(title);
+  copy.appendChild(title);
 
   if (offer.shortDesc) {
     const subtitle = document.createElement("p");
     subtitle.className = "product-subtitle";
     subtitle.textContent = String(offer.shortDesc);
-    details.appendChild(subtitle);
+    copy.appendChild(subtitle);
   }
 
-  link.append(imageContainer, details);
+  details.appendChild(copy);
+
+  if (showBadges && badges.childElementCount > 0) {
+    details.appendChild(badges);
+  }
+
+  link.appendChild(details);
   item.appendChild(link);
   return item;
 }
@@ -160,12 +156,6 @@ function renderOfferCards(container, offers, showBadges = true) {
   }
 }
 
-function releaseInitialLayoutReserve() {
-  for (const container of document.querySelectorAll(".initial-layout-reserve")) {
-    container.classList.remove("initial-layout-reserve");
-  }
-}
-
 function createSectionRenderer(container, title, dialog, dialogTitle, dialogCards, showBadges = true) {
   const showMoreButton = document.createElement("button");
   showMoreButton.type = "button";
@@ -215,7 +205,6 @@ async function loadOffers() {
       }
     });
     searchInput.addEventListener("input", () => {
-      releaseInitialLayoutReserve();
       searchText = searchInput.value;
       for (const renderOffers of renderBankOffers) {
         renderOffers();
@@ -320,7 +309,6 @@ async function loadOffers() {
         button.textContent = productCode;
         button.setAttribute("aria-pressed", "false");
         button.addEventListener("click", () => {
-          releaseInitialLayoutReserve();
           if (selectedProductCodes.has(productCode)) {
             selectedProductCodes.delete(productCode);
           } else {
