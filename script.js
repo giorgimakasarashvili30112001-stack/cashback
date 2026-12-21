@@ -1,7 +1,6 @@
 import { fetchOffers } from "./fetch-offers.js";
 
-// const PRODUCT_IMAGE_URL = "https://modernsolution.s3.eu-central-1.amazonaws.com/articles/1772046926612-cashback.jpg";
-const PRODUCT_IMAGE_URL = "https://ramad.bog.ge/s3/offershub/images/6760af47-7823-4ab8-957c-fc032e9d022f.png";
+const PRODUCT_IMAGE_URL = "https://modernsolution.s3.eu-central-1.amazonaws.com/articles/1772046926612-cashback.jpg";
 const STANDARD_PRODUCT_CODES = ["SCHOOL_CARD", "TEACHER_CARD", "STUDENTS", "PLUS", "SUPER_PLUS"];
 const OTHER_PRODUCT_CODE = "ყველასთვის";
 const HIDDEN_TBC_PRODUCT_CODES = new Set(["wm", "ემიგრანტებისთვის", "კონცეპტის პარტნიორები"]);
@@ -153,6 +152,21 @@ function filterOffersBySearch(offers, searchText) {
     : offers;
 }
 
+function sortOffersByIdDescending(offers) {
+  return [...offers].sort((left, right) => {
+    const leftId = Number(left.ID ?? left.id);
+    const rightId = Number(right.ID ?? right.id);
+
+    if (Number.isFinite(leftId) && Number.isFinite(rightId)) {
+      return rightId - leftId;
+    }
+
+    return String(right.ID ?? right.id ?? "").localeCompare(String(left.ID ?? left.id ?? ""), undefined, {
+      numeric: true,
+    });
+  });
+}
+
 function renderOfferCards(container, offers, showBadges = true) {
   container.replaceChildren();
   for (const offer of offers) {
@@ -198,7 +212,7 @@ async function loadOffers() {
   const offersDialogClose = document.getElementById("offers-dialog-close");
 
   try {
-    const offers = await fetchOffers();
+    const offers = sortOffersByIdDescending(await fetchOffers());
     if (!searchInput || !(offersDialog instanceof HTMLDialogElement) ||
       !(offersDialogTitle instanceof HTMLElement) ||
       !(offersDialogCards instanceof HTMLElement) ||
