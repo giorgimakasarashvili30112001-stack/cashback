@@ -153,21 +153,6 @@ function filterOffersBySearch(offers, searchText) {
     : offers;
 }
 
-function sortOffersByIdDescending(offers) {
-  return [...offers].sort((left, right) => {
-    const leftId = Number(left.ID ?? left.id);
-    const rightId = Number(right.ID ?? right.id);
-
-    if (Number.isFinite(leftId) && Number.isFinite(rightId)) {
-      return rightId - leftId;
-    }
-
-    return String(right.ID ?? right.id ?? "").localeCompare(String(left.ID ?? left.id ?? ""), undefined, {
-      numeric: true,
-    });
-  });
-}
-
 function renderOfferCards(container, offers, showBadges = true) {
   container.replaceChildren();
   for (const offer of offers) {
@@ -213,7 +198,7 @@ async function loadOffers() {
   const offersDialogClose = document.getElementById("offers-dialog-close");
 
   try {
-    const offers = sortOffersByIdDescending(await fetchOffers());
+    const offers = await fetchOffers();
     if (!searchInput || !(offersDialog instanceof HTMLDialogElement) ||
       !(offersDialogTitle instanceof HTMLElement) ||
       !(offersDialogCards instanceof HTMLElement) ||

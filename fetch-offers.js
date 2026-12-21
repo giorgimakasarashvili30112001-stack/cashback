@@ -1,6 +1,7 @@
 const SUPABASE_URL = "https://ugrlvbsbozpgkwmnsdqi.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_veyo69gfM_WrDc0XuVtwGQ_hvf2e1FE";
-const OFFERS_URL = `${SUPABASE_URL}/rest/v1/offers?select=*&order=ID.desc`;
+const OFFERS_URL = `${SUPABASE_URL}/rest/v1/offers?select=*`;
+// const OFFERS_URL = `${SUPABASE_URL}/rest/v1/offers?select=*&order=ID.desc`;
 
 export async function fetchOffers() {
   const response = await fetch(OFFERS_URL, {
