@@ -1,6 +1,7 @@
 import { fetchOffers } from "./fetch-offers.js";
 
-const PRODUCT_IMAGE_URL = "https://modernsolution.s3.eu-central-1.amazonaws.com/articles/1772046926612-cashback.jpg";
+// const PRODUCT_IMAGE_URL = "https://modernsolution.s3.eu-central-1.amazonaws.com/articles/1772046926612-cashback.jpg";
+const PRODUCT_IMAGE_URL = "https://placehold.co/600x400?text=No Image";
 const STANDARD_PRODUCT_CODES = ["SCHOOL_CARD", "TEACHER_CARD", "STUDENTS", "PLUS", "SUPER_PLUS"];
 const OTHER_PRODUCT_CODE = "ყველასთვის";
 const HIDDEN_TBC_PRODUCT_CODES = new Set(["wm", "ემიგრანტებისთვის", "კონცეპტის პარტნიორები"]);
