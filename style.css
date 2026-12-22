@@ -534,6 +534,7 @@ body {
     flex: 1;
     flex-direction: column;
     justify-content: center;
+    padding: 14px 4px;
 }
 
 .product-title {
@@ -544,7 +545,7 @@ body {
 
 .product-subtitle {
     display: -webkit-box;
-    margin: 7px 0 0;
+    margin: 12px 0 0;
     overflow: hidden;
     color: #60656f;
     font-size: 13px;
@@ -613,6 +614,18 @@ body {
     }
     .product-section > .product-grid > .product-card {
         scroll-snap-align: start;
+    }
+    .product-badge.product-badge--offer-period {
+        width: 100%;
+        align-self: stretch;
+        overflow: visible;
+        padding: 5px 6px;
+        font-size: 10px;
+        line-height: 1.25;
+        text-align: center;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
     .offers-dialog { width: calc(100% - 20px); max-height: calc(100vh - 20px); padding: 16px; }
 }
