@@ -47,6 +47,13 @@ body {
     text-decoration: none;
 }
 
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
 .brand strong,
 .brand small { display: block; }
 .brand strong { font-size: 17px; letter-spacing: -.2px; }
