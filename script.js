@@ -11,7 +11,7 @@ const GEORGIAN_TO_LATIN = {
   ც: "ts", ძ: "dz", წ: "ts", ჭ: "ch", ხ: "kh", ჯ: "j", ჰ: "h",
 };
 
-function createOfferCard(offer, showBadges = true) {
+function createOfferCard(offer, showBadges = true, showCampaignBadges = false) {
   const item = document.createElement("li");
   item.className = "product-card";
 
@@ -62,6 +62,26 @@ function createOfferCard(offer, showBadges = true) {
       productCodeBadge.className = "product-badge";
       productCodeBadge.textContent = productCode;
       badges.appendChild(productCodeBadge);
+    }
+  }
+
+  if (showCampaignBadges) {
+    const campaignBadges = [];
+    if (isTbcConceptOffer(offer)) {
+      campaignBadges.push("CONCEPT");
+    }
+    if (isSoloCampaign(offer)) {
+      campaignBadges.push("SOLO");
+    }
+    if (isAmexOffer(offer)) {
+      campaignBadges.push("AMEX");
+    }
+
+    for (const campaignBadge of campaignBadges) {
+      const badge = document.createElement("span");
+      badge.className = "product-badge";
+      badge.textContent = campaignBadge;
+      badges.appendChild(badge);
     }
   }
 
@@ -171,14 +191,22 @@ function filterOffersBySearch(offers, searchText) {
     : offers;
 }
 
-function renderOfferCards(container, offers, showBadges = true) {
+function renderOfferCards(container, offers, showBadges = true, showCampaignBadges = false) {
   container.replaceChildren();
   for (const offer of offers) {
-    container.appendChild(createOfferCard(offer, showBadges));
+    container.appendChild(createOfferCard(offer, showBadges, showCampaignBadges));
   }
 }
 
-function createSectionRenderer(container, title, dialog, dialogTitle, dialogCards, showBadges = true) {
+function createSectionRenderer(
+  container,
+  title,
+  dialog,
+  dialogTitle,
+  dialogCards,
+  showBadges = true,
+  showCampaignBadges = false,
+) {
   const showMoreButton = document.createElement("button");
   showMoreButton.type = "button";
   showMoreButton.className = "show-more-button";
@@ -190,13 +218,18 @@ function createSectionRenderer(container, title, dialog, dialogTitle, dialogCard
   showMoreButton.addEventListener("click", () => {
     dialogTitle.textContent = title;
     dialog.classList.toggle("offers-dialog--tbc", container.closest("#TBC") !== null);
-    renderOfferCards(dialogCards, currentOffers, showBadges);
+    renderOfferCards(dialogCards, currentOffers, showBadges, showCampaignBadges);
     dialog.showModal();
   });
 
   return (offers) => {
     currentOffers = offers;
-    renderOfferCards(container, offers.slice(0, INITIAL_CARD_LIMIT), showBadges);
+    renderOfferCards(
+      container,
+      offers.slice(0, INITIAL_CARD_LIMIT),
+      showBadges,
+      showCampaignBadges,
+    );
     showMoreButton.hidden = offers.length <= INITIAL_CARD_LIMIT;
   };
 }
@@ -242,8 +275,8 @@ async function loadOffers() {
       const amexOffersContainer = bankContainer.querySelector(".amex-offers");
       const partnerOffersContainer = bankContainer.querySelector(".partner-offers");
 
-      if (!productCodeFilters || !offersContainer || !soloOffersContainer || !amexOffersContainer ||
-        (bank === "tbc" && (!partnerOffersContainer || !upcomingOffersContainer))) {
+      if (!productCodeFilters || !offersContainer || !upcomingOffersContainer || !soloOffersContainer ||
+        !amexOffersContainer || (bank === "tbc" && !partnerOffersContainer)) {
         throw new Error(`Could not find the offer section containers for ${bank}.`);
       }
 
@@ -251,7 +284,7 @@ async function loadOffers() {
       const futureOffers = [];
       const nonFutureOffers = [];
       for (const offer of bankOffers) {
-        if (bank === "tbc" && isFutureStartDate(offer)) {
+        if (isFutureStartDate(offer)) {
           futureOffers.push(offer);
         } else {
           nonFutureOffers.push(offer);
@@ -299,6 +332,8 @@ async function loadOffers() {
             offersDialog,
             offersDialogTitle,
             offersDialogCards,
+            true,
+            true,
           )
         : null;
       const renderSoloOffers = createSectionRenderer(
