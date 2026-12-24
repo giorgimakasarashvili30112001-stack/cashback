@@ -295,7 +295,7 @@ async function loadOffers() {
         : [];
       const otherOffers = bank === "tbc"
         ? nonFutureOffers.filter((offer) => offer.endDate !== null)
-        : bankOffers;
+        : nonFutureOffers;
       const regularOffers = otherOffers.filter(
         (offer) =>
           !isSoloCampaign(offer) &&
