@@ -111,6 +111,28 @@ function isBankOffer(offer, bank) {
   return String(offer.bank || "").trim().toLowerCase() === bank;
 }
 
+function isFutureStartDate(offer) {
+  const startDate = String(offer.startDate || "").trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(startDate);
+  if (!match) {
+    return false;
+  }
+
+  const [, year, month, day] = match;
+  const date = new Date(Number(year), Number(month) - 1, Number(day));
+  if (
+    date.getFullYear() !== Number(year) ||
+    date.getMonth() !== Number(month) - 1 ||
+    date.getDate() !== Number(day)
+  ) {
+    return false;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return date > today;
+}
+
 function getProductCodes(offer) {
   return String(offer.productCodes || "")
     .split(";")
@@ -215,21 +237,31 @@ async function loadOffers() {
       const bank = bankContainer.dataset.bank;
       const productCodeFilters = bankContainer.querySelector(".product-code-filters");
       const offersContainer = bankContainer.querySelector(".regular-offers");
+      const upcomingOffersContainer = bankContainer.querySelector(".upcoming-offers");
       const soloOffersContainer = bankContainer.querySelector(".solo-offers");
       const amexOffersContainer = bankContainer.querySelector(".amex-offers");
       const partnerOffersContainer = bankContainer.querySelector(".partner-offers");
 
       if (!productCodeFilters || !offersContainer || !soloOffersContainer || !amexOffersContainer ||
-        (bank === "tbc" && !partnerOffersContainer)) {
+        (bank === "tbc" && (!partnerOffersContainer || !upcomingOffersContainer))) {
         throw new Error(`Could not find the offer section containers for ${bank}.`);
       }
 
       const bankOffers = offers.filter((offer) => isBankOffer(offer, bank));
+      const futureOffers = [];
+      const nonFutureOffers = [];
+      for (const offer of bankOffers) {
+        if (bank === "tbc" && isFutureStartDate(offer)) {
+          futureOffers.push(offer);
+        } else {
+          nonFutureOffers.push(offer);
+        }
+      }
       const partnerOffers = bank === "tbc"
-        ? bankOffers.filter((offer) => offer.endDate === null)
+        ? nonFutureOffers.filter((offer) => offer.endDate === null)
         : [];
       const otherOffers = bank === "tbc"
-        ? bankOffers.filter((offer) => offer.endDate !== null)
+        ? nonFutureOffers.filter((offer) => offer.endDate !== null)
         : bankOffers;
       const regularOffers = otherOffers.filter(
         (offer) =>
@@ -260,6 +292,15 @@ async function loadOffers() {
         offersDialogTitle,
         offersDialogCards,
       );
+      const renderUpcomingOffers = upcomingOffersContainer
+        ? createSectionRenderer(
+            upcomingOffersContainer,
+            "მალე",
+            offersDialog,
+            offersDialogTitle,
+            offersDialogCards,
+          )
+        : null;
       const renderSoloOffers = createSectionRenderer(
         soloOffersContainer,
         bank === "tbc" ? "TBC CONCEPT" : "BOG SOLO",
@@ -294,6 +335,9 @@ async function loadOffers() {
             )
           : regularOffers;
 
+        if (renderUpcomingOffers) {
+          renderUpcomingOffers(filterOffersBySearch(futureOffers, searchText));
+        }
         renderRegularOffers(filterOffersBySearch(filteredOffers, searchText));
         renderSoloOffers(filterOffersBySearch(soloOffers, searchText));
         renderAmexOffers(filterOffersBySearch(amexOffers, searchText));
