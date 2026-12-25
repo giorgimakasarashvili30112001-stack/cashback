@@ -613,7 +613,6 @@ body {
     font-weight: 700;
     text-overflow: ellipsis;
     white-space: nowrap;
-    backdrop-filter: blur(6px);
 }
 
 .product-badge.product-badge--offer-period {

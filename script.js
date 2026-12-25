@@ -313,7 +313,7 @@ async function loadOffers() {
         }
       }
       const partnerOffers = bank === "tbc"
-        ? nonFutureOffers.filter((offer) => offer.endDate === null)
+        ? []
         : [];
       const otherOffers = bank === "tbc"
         ? nonFutureOffers.filter((offer) => offer.endDate !== null)
@@ -327,7 +327,7 @@ async function loadOffers() {
       const soloOffers = otherOffers.filter(
         (offer) => isSoloCampaign(offer) || isTbcConceptOffer(offer),
       );
-      const amexOffers = otherOffers.filter(isAmexOffer);
+      const amexOffers = bank === "tbc" ? [] : otherOffers.filter(isAmexOffer);
       const productCodeFilterValues = bank === "tbc"
         ? Array.from(new Set(regularOffers.flatMap(getProductCodes)))
             .filter((productCode) =>
@@ -365,23 +365,27 @@ async function loadOffers() {
         offersDialogTitle,
         offersDialogCards,
       );
-      const renderAmexOffers = createSectionRenderer(
-        amexOffersContainer,
-        bank === "tbc" ? "TBC ერთგული" : "BOG AMEX",
-        offersDialog,
-        offersDialogTitle,
-        offersDialogCards,
-      );
-      const renderPartnerOffers = partnerOffersContainer
-        ? createSectionRenderer(
-            partnerOffersContainer,
-            "TBC ერთგული პარტნიორი",
+      const renderAmexOffers = bank === "tbc"
+        ? null
+        : createSectionRenderer(
+            amexOffersContainer,
+            "BOG AMEX",
             offersDialog,
             offersDialogTitle,
             offersDialogCards,
-            false,
-          )
-        : null;
+          );
+      const renderPartnerOffers = bank === "tbc"
+        ? null
+        : partnerOffersContainer
+          ? createSectionRenderer(
+              partnerOffersContainer,
+              "TBC ერთგული პარტნიორი",
+              offersDialog,
+              offersDialogTitle,
+              offersDialogCards,
+              false,
+            )
+          : null;
       const renderOffers = () => {
         const filteredOffers = selectedProductCodes.size > 0
           ? regularOffers.filter((offer) =>
@@ -397,7 +401,9 @@ async function loadOffers() {
         }
         renderRegularOffers(filterOffersBySearch(filteredOffers, searchText));
         renderSoloOffers(filterOffersBySearch(soloOffers, searchText));
-        renderAmexOffers(filterOffersBySearch(amexOffers, searchText));
+        if (renderAmexOffers) {
+          renderAmexOffers(filterOffersBySearch(amexOffers, searchText));
+        }
         if (renderPartnerOffers) {
           renderPartnerOffers(filterOffersBySearch(partnerOffers, searchText));
         }
