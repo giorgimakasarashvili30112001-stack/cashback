@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FindCashback</title>
-    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/7412/7412808.png">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <script type="module" async src="./script.js"></script>
 </head>
 <body>
     <header class="app-header">
         <a class="brand" href="index.html" aria-label="FindCashback home">
-            <img class="brand-mark" src="https://cdn-icons-png.flaticon.com/512/7412/7412808.png" alt="">
+            <img class="brand-mark" src="./favicon.svg" alt="">
             <span>
                 <strong>FindCashback</strong>
                 <small>იპოვე და შეადარე შეთავაზებები</small>
@@ -47,23 +48,28 @@
                     role="group"
                     aria-label="Filter offers by product code"
                 ></div>
-                <ul id="tbc-product-sections" class="product-grid regular-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="tbc-product-sections" class="product-grid regular-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="tbc-solo-title">
                 <h2 id="tbc-solo-title" class="product-section-title">CONCEPT</h2>
-                <ul id="tbc-solo-offers" class="product-grid solo-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="tbc-solo-offers" class="product-grid solo-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="tbc-upcoming-title">
                 <h2 id="tbc-upcoming-title" class="product-section-title">მალე დაიწყება</h2>
-                <ul id="tbc-upcoming-offers" class="product-grid upcoming-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="tbc-upcoming-offers" class="product-grid upcoming-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="tbc-amex-title">
                 <h2 id="tbc-amex-title" class="product-section-title">ერთგული</h2>
-                <ul id="tbc-amex-offers" class="product-grid amex-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="tbc-amex-offers" class="product-grid amex-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="tbc-partner-title">
                 <h2 id="tbc-partner-title" class="product-section-title">ერთგული პარტნიორი</h2>
-                <ul id="tbc-partner-offers" class="product-grid partner-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="tbc-partner-offers" class="product-grid partner-offers" aria-busy="true"></ul>
             </section>
         </main>
     </section>
@@ -86,19 +92,23 @@
                     role="group"
                     aria-label="Filter offers by product code"
                 ></div>
-                <ul id="bog-product-sections" class="product-grid regular-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="bog-product-sections" class="product-grid regular-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="bog-solo-title">
                 <h2 id="bog-solo-title" class="product-section-title">SOLO</h2>
-                <ul id="bog-solo-offers" class="product-grid solo-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="bog-solo-offers" class="product-grid solo-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="bog-amex-title">
                 <h2 id="bog-amex-title" class="product-section-title">AMEX</h2>
-                <ul id="bog-amex-offers" class="product-grid amex-offers"></ul>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="bog-amex-offers" class="product-grid amex-offers" aria-busy="true"></ul>
             </section>
             <section class="product-section" aria-labelledby="bog-upcoming-title">
-                <h2 id="bog-upcoming-title" class="product-section-title">მალე დაემატება</h2>
-                <ul id="bog-upcoming-offers" class="product-grid upcoming-offers"></ul>
+                <h2 id="bog-upcoming-title" class="product-section-title">მალე დაიწყება</h2>
+                <p class="offers-loading" role="status">იტვირთება შეთავაზებები...</p>
+                <ul id="bog-upcoming-offers" class="product-grid upcoming-offers" aria-busy="true"></ul>
             </section>
         </main>
     </section>
@@ -110,6 +120,5 @@
         </div>
         <ul id="offers-dialog-cards" class="product-grid"></ul>
     </dialog>
-    <script type="module" src="./script.js"></script>
 </body>
 </html>

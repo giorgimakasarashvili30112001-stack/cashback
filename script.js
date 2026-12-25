@@ -193,6 +193,8 @@ function filterOffersBySearch(offers, searchText) {
 
 function renderOfferCards(container, offers, showBadges = true, showCampaignBadges = false) {
   container.replaceChildren();
+  container.setAttribute("aria-busy", "false");
+  container.parentElement.querySelector(".offers-loading")?.remove();
   for (const offer of offers) {
     container.appendChild(createOfferCard(offer, showBadges, showCampaignBadges));
   }
@@ -234,16 +236,36 @@ function createSectionRenderer(
   };
 }
 
+function waitForDocumentReady() {
+  if (document.readyState !== "loading") {
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    document.addEventListener("DOMContentLoaded", resolve, { once: true });
+  });
+}
+
 async function loadOffers() {
-  const bankContainers = Array.from(document.querySelectorAll(".bog-container[data-bank]"));
-  const searchInput = document.getElementById("offer-title-search-input");
-  const offersDialog = document.getElementById("offers-dialog");
-  const offersDialogTitle = document.getElementById("offers-dialog-title");
-  const offersDialogCards = document.getElementById("offers-dialog-cards");
-  const offersDialogClose = document.getElementById("offers-dialog-close");
+  const bankContainers = [];
 
   try {
-    const offers = await fetchOffers();
+    const [offersResult] = await Promise.allSettled([
+      fetchOffers(),
+      waitForDocumentReady(),
+    ]);
+    bankContainers.push(...document.querySelectorAll(".bog-container[data-bank]"));
+    if (offersResult.status === "rejected") {
+      throw offersResult.reason;
+    }
+
+    const offers = offersResult.value;
+    const searchInput = document.getElementById("offer-title-search-input");
+    const offersDialog = document.getElementById("offers-dialog");
+    const offersDialogTitle = document.getElementById("offers-dialog-title");
+    const offersDialogCards = document.getElementById("offers-dialog-cards");
+    const offersDialogClose = document.getElementById("offers-dialog-close");
+
     if (!searchInput || !(offersDialog instanceof HTMLDialogElement) ||
       !(offersDialogTitle instanceof HTMLElement) ||
       !(offersDialogCards instanceof HTMLElement) ||
@@ -414,6 +436,11 @@ async function loadOffers() {
   } catch (error) {
     console.error("Could not fetch offers:", error);
     for (const bankContainer of bankContainers) {
+      for (const offerList of bankContainer.querySelectorAll(".product-grid")) {
+        offerList.setAttribute("aria-busy", "false");
+        offerList.parentElement.querySelector(".offers-loading")?.remove();
+      }
+
       const offersContainer = bankContainer.querySelector(".regular-offers");
       if (offersContainer) {
         offersContainer.textContent = "Could not load offer titles. Check the console for details.";
