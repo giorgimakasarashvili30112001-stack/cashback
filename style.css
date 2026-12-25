@@ -431,7 +431,7 @@ body {
     width: min(1200px, calc(100% - 32px));
     max-width: none;
     max-height: calc(100vh - 48px);
-    padding: 24px;
+    padding: 0 24px 24px;
     overflow-y: auto;
     border: 1px solid rgb(255 255 255 / 30%);
     border-radius: 24px;
@@ -445,11 +445,16 @@ body {
 }
 
 .offers-dialog-header {
+    position: sticky;
+    z-index: 2;
+    top: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    padding: 8px 0;
     margin-bottom: 16px;
+    background: #fff;
 }
 
 .offers-dialog-header .product-section-title {
@@ -688,12 +693,22 @@ body {
 
 @media (max-width: 1023px) {
     .app-header {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
         padding: 12px 20px;
     }
 
-    .bank-nav { display: none; }
-    .offer-title-search { min-width: 240px; }
+    .bank-nav {
+        display: flex;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+    }
+    .offer-title-search,
+    .about-search-link {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .offer-title-search { min-width: 0; }
     .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -709,6 +724,12 @@ body {
 
     .brand small { display: none; }
     .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+    .bank-nav { grid-column: 1; }
+    .offer-title-search,
+    .about-search-link {
+        grid-column: 1;
+        grid-row: auto;
+    }
     .offer-title-search { min-width: 0; }
     .offer-title-search input { height: 44px; }
     .bog-title { font-size: 26px; }
@@ -745,5 +766,5 @@ body {
         white-space: normal;
         overflow-wrap: anywhere;
     }
-    .offers-dialog { width: calc(100% - 20px); max-height: calc(100vh - 20px); padding: 16px; }
+    .offers-dialog { width: calc(100% - 20px); max-height: calc(100vh - 20px); padding: 0 16px 16px; }
 }
