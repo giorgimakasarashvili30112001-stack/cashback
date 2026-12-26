@@ -1,1 +1,10 @@
-export async function fetchOffers(){const t=await fetch("https://ugrlvbsbozpgkwmnsdqi.supabase.co/rest/v1/offers?select=bank,campaignId,startDate,endDate,productCodes,title,shortDesc,soloCampaign&endDate=not.is.null",{headers:{apikey:"sb_publishable_veyo69gfM_WrDc0XuVtwGQ_hvf2e1FE"}});if(!t.ok){const e=await t.text();throw new Error(`Supabase request failed: ${t.status} ${t.statusText}${e?` - ${e}`:""}`)}return t.json()}
+export async function fetchOffers() {
+  const response = await fetch("/api/offers");
+  if (!response.ok) {
+    const body = await response.text();
+    throw new Error(
+      `Offers request failed: ${response.status} ${response.statusText}${body ? ` - ${body}` : ""}`,
+    );
+  }
+  return response.json();
+}
